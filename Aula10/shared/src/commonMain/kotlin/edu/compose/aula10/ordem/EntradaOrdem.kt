@@ -74,6 +74,7 @@ fun EntradaOrdem() {
             val ordemServico = OrdemServico(codigo, tipo)
             codigo = ""
             tipo = ""
+            Ordem.salvarOrdens(ordemServico)
         }) { Text("Salvar") }
 
         Text(data.getSelectedDate().toString())

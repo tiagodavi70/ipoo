@@ -32,11 +32,11 @@ fun TelaOrdem() {
                 .weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                CardOrdemServico(ordens[0])
+                //CardOrdemServico(ordens[0])
                 Spacer(Modifier.size(10.dp))
-                CardOrdemServico(ordens[1])
+                //CardOrdemServico(ordens[1])
                 Spacer(Modifier.size(10.dp))
-                CardOrdemServico(ordens[2])
+                //CardOrdemServico(ordens[2])
             }
             Spacer(Modifier.size(10.dp))
 
@@ -46,7 +46,7 @@ fun TelaOrdem() {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 items(ordens) {
-                    CardOrdemServico(it)
+                    //CardOrdemServico(it)
                     Spacer(Modifier.size(10.dp))
                 }
             }

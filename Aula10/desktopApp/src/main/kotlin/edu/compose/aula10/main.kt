@@ -13,6 +13,8 @@ fun main() = application {
     ) {
         //App()
         //TelaOrdem()
-        EntradaOrdem()
+        //EntradaOrdem()
+        //ListaOrdens()
+        Aplicacao()
     }
 }
