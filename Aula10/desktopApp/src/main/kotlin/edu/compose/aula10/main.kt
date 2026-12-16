@@ -15,6 +15,7 @@ fun main() = application {
         //TelaOrdem()
         //EntradaOrdem()
         //ListaOrdens()
-        Aplicacao()
+        //Aplicacao()
+        Abas()
     }
 }

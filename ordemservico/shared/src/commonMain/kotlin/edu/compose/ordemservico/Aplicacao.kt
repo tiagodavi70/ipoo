@@ -17,6 +17,10 @@ import edu.compose.ordemservico.Pessoa.CardPessoa
 import edu.compose.ordemservico.Pessoa.FormularioPessoa
 import edu.compose.ordemservico.Pessoa.ListaPessoas
 import edu.compose.ordemservico.Pessoa.Pessoa
+import edu.compose.ordemservico.ordem.CompletoOrdem
+import edu.compose.ordemservico.ordem.FormularioOrdem
+import edu.compose.ordemservico.ordem.ListaOrdens
+import edu.compose.ordemservico.ordem.OrdemServico
 
 @Composable
 fun App() {
@@ -33,7 +37,7 @@ fun App() {
             Column(Modifier.padding(20.dp)) {
                 Button({ navController.navigate("pessoas") }) { Text("Pessoas") }
                 Spacer(Modifier.height(50.dp))
-                Button({}) { Text("Ordens de serviço") }
+                Button({navController.navigate(("ordens"))}) { Text("Ordens de serviço") }
             }
         }
         composable("pessoas") {
@@ -47,6 +51,30 @@ fun App() {
         }
         composable("novaPessoa") {
             FormularioPessoa({navController.popBackStack()})
+        }
+        composable("ordens") {
+            Column(Modifier.padding(20.dp)) {
+                ListaOrdens({ id ->
+                    navController.navigate("ordem/$id")
+                })
+                Spacer(Modifier.height(50.dp))
+                Button({ navController.navigate("novaOrdem") }){Text("Cadastrar nova ordem")}
+                Spacer(Modifier.height(20.dp))
+                Button({ navController.popBackStack() }){Text("Voltar")}
+            }
+        }
+        composable("novaOrdem") {
+            FormularioOrdem { navController.popBackStack() }
+        }
+        composable("ordem/{id}") { entry ->
+            val id = entry.savedStateHandle.get<String>("id")!!.toInt()
+            val ordem = Dados.ordens.filter { it.id == id }[0]
+
+            Column(Modifier.padding(20.dp)) {
+                CompletoOrdem(ordem)
+                Spacer(Modifier.height(20.dp))
+                Button({ navController.popBackStack() }){Text("Voltar")}
+            }
         }
     }
 }
